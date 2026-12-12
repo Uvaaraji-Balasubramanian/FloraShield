@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07130e">
+
+    <title>FloraShield | Forest Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Three.js 3D engine -->
+ <script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+}
+</script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌿</div>
+            <div>
+                <h2>FloraShield</h2>
+                <span>FOREST INTELLIGENCE</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="#overview" class="nav-item active">
+                <span>◈</span> Overview
+            </a>
+            <a href="#forest-section" class="nav-item">
+                <span>♧</span> Forest monitoring
+            </a>
+            <a href="#sensors-section" class="nav-item">
+                <span>⌁</span> Sensor network
+            </a>
+            <a href="#incidents-section" class="nav-item">
+                <span>⚑</span> Incident centre
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <div class="system-heading">
+                    <span class="status-dot"></span>
+                    System operational
+                </div>
+                <p>Forest monitoring simulation is active.</p>
+                <span id="sidebar-clock">--:--:--</span>
+            </div>
+
+            <div class="sidebar-footer">
+                FLORASHIELD PROJECT · 2026
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="overview">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">WORKSPACE / OVERVIEW</div>
+                <h1>Forest Command Center</h1>
+                <p class="page-subtitle">
+                    Real-time environmental intelligence and early fire detection.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-indicator">
+                    <span class="status-dot"></span>
+                    <span id="connection-status">CONNECTING</span>
+                </div>
+                <div class="date-display" id="current-date">--</div>
+            </div>
+        </header>
+
+
+        <!-- METRICS -->
+        <section class="metrics-grid">
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-label">MONITORED ZONES</span>
+                    <span class="metric-icon green">♧</span>
+                </div>
+                <div class="metric-value" id="zone-count">06</div>
+                <div class="metric-foot">Forest sensor locations</div>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-label">ACTIVE SENSORS</span>
+                    <span class="metric-icon blue">⌁</span>
+                </div>
+                <div class="metric-value" id="sensor-count">06</div>
+                <div class="metric-foot">Connected sensor nodes</div>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-label">FIRE ALERTS</span>
+                    <span class="metric-icon orange">⚠</span>
+                </div>
+                <div class="metric-value" id="alert-count">00</div>
+                <div class="metric-foot">High-risk sensor readings</div>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-label">SYSTEM STATUS</span>
+                    <span class="metric-icon green">✳</span>
+                </div>
+                <div class="metric-value status-value" id="system-status">SAFE</div>
+                <div class="metric-foot" id="system-description">No active fire detected</div>
+            </article>
+
+        </section>
+
+
+        <!-- FOREST VISUALIZATION -->
+        <section class="section-block" id="forest-section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">LIVE ENVIRONMENT</div>
+                    <h2>3D Forest Surveillance</h2>
+                    <p>Interactive forest environment and sensor positions.</p>
+                </div>
+
+                <div class="scene-actions">
+                    <span class="scene-tag">
+                        <span class="status-dot"></span>
+                        LIVE SIMULATION
+                    </span>
+                    <button class="secondary-button" id="reset-camera">
+                        ↻ Reset view
+                    </button>
+                </div>
+            </div>
+
+            <div class="forest-layout">
+
+                <div class="forest-view" id="forest-view">
+                    <div id="forest-canvas"></div>
+
+                    <div class="scene-label scene-label-top">
+                        FLORASHIELD · FOREST ZONE
+                    </div>
+
+                    <div class="scene-label scene-label-bottom">
+                        <span>● SAFE</span>
+                        <span>● WARNING</span>
+                        <span>● FIRE</span>
+                    </div>
+
+                    <div class="scene-loading" id="scene-loading">
+                        <span class="loading-spinner"></span>
+                        Preparing 3D forest...
+                    </div>
+                </div>
+
+                <aside class="forest-side-panel">
+                    <div class="panel-heading">FOREST OVERVIEW</div>
+
+                    <div class="forest-stat">
+                        <span>Forest zones</span>
+                        <strong>06</strong>
+                    </div>
+
+                    <div class="forest-stat">
+                        <span>Sensor arrangement</span>
+                        <strong>3 × 2</strong>
+                    </div>
+
+                    <div class="forest-stat">
+                        <span>Monitoring mode</span>
+                        <strong class="green-text">AUTOMATIC</strong>
+                    </div>
+
+                    <div class="panel-divider"></div>
+
+                    <div class="panel-heading">SIMULATION CONTROL</div>
+
+                    <label class="control-label" for="fire-zone">
+                        Select fire location
+                    </label>
+
+                    <select id="fire-zone" class="zone-select">
+                        <option value="">Select a forest zone</option>
+                        <option value="Zone 1">Zone 1</option>
+                        <option value="Zone 2">Zone 2</option>
+                        <option value="Zone 3">Zone 3</option>
+                        <option value="Zone 4">Zone 4</option>
+                        <option value="Zone 5">Zone 5</option>
+                        <option value="Zone 6">Zone 6</option>
+                    </select>
+
+                    <button class="fire-button" id="simulate-fire">
+                        ⚡ Simulate forest fire
+                    </button>
+
+                    <button class="reset-button" id="reset-simulation">
+                        Reset simulation
+                    </button>
+
+                    <p class="simulation-note">
+                        Educational simulation only. No real emergency services are contacted.
+                    </p>
+                </aside>
+
+            </div>
+        </section>
+
+
+        <!-- SENSOR NETWORK -->
+        <section class="section-block" id="sensors-section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">ENVIRONMENTAL TELEMETRY</div>
+                    <h2>Sensor Network</h2>
+                    <p>Live readings from all six forest monitoring zones.</p>
+                </div>
+                <span class="update-label" id="last-updated">
+                    Waiting for readings...
+                </span>
+            </div>
+
+            <div class="sensor-grid" id="sensor-grid">
+                <div class="empty-state">Waiting for sensor data...</div>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="analytics-grid">
+
+            <article class="content-panel">
+                <div class="panel-title-row">
+                    <div>
+                        <div class="eyebrow">ENVIRONMENTAL ANALYSIS</div>
+                        <h2>Forest Danger Index</h2>
+                    </div>
+                    <span class="small-tag">LIVE</span>
+                </div>
+
+                <div class="danger-display">
+                    <div class="danger-ring" id="danger-ring">
+                        <div>
+                            <strong id="danger-value">0</strong>
+                            <span>/ 100</span>
+                        </div>
+                    </div>
+
+                    <div class="danger-info">
+                        <h3 id="danger-level">SAFE</h3>
+                        <p id="danger-description">
+                            Waiting for sensor readings.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+
+            <article class="content-panel">
+                <div class="panel-title-row">
+                    <div>
+                        <div class="eyebrow">NETWORK SUMMARY</div>
+                        <h2>Environmental Conditions</h2>
+                    </div>
+                </div>
+
+                <div class="environment-list">
+                    <div class="environment-item">
+                        <div class="environment-icon">🌡</div>
+                        <div class="environment-text">
+                            <span>Average temperature</span>
+                            <strong id="avg-temperature">-- °C</strong>
+                        </div>
+                    </div>
+
+                    <div class="environment-item">
+                        <div class="environment-icon">💧</div>
+                        <div class="environment-text">
+                            <span>Average humidity</span>
+                            <strong id="avg-humidity">-- %</strong>
+                        </div>
+                    </div>
+
+                    <div class="environment-item">
+                        <div class="environment-icon">☁</div>
+                        <div class="environment-text">
+                            <span>Average smoke level</span>
+                            <strong id="avg-smoke">--</strong>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- INCIDENT CENTRE -->
+        <section class="section-block" id="incidents-section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">EVENT MONITORING</div>
+                    <h2>Incident Centre</h2>
+                    <p>Latest high-risk events and simulated dispatch status.</p>
+                </div>
+                <span class="small-tag">MONITORING</span>
+            </div>
+
+            <div class="incident-panel">
+                <div class="incident-header">
+                    <span>ZONE</span>
+                    <span>TEMPERATURE</span>
+                    <span>SMOKE</span>
+                    <span>RISK STATUS</span>
+                    <span>DISPATCH</span>
+                </div>
+
+                <div id="incident-list">
+                    <div class="empty-state">
+                        No incidents recorded in this session.
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <div>
+                <strong>🌿 FloraShield</strong>
+                <span>Intelligent Forest Fire Early Detection System</span>
+            </div>
+            <span>PYTHON · THREE.JS · HTML · CSS</span>
+        </footer>
+
+    </main>
+</div>
+
+<script type="module" src="/app.js"></script>
+
+</body>
+</html>
