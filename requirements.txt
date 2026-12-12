@@ -1,8 +1,2 @@
-
-streamlit
-pandas
-plotly
-folium
-streamlit-folium
-streamlit-autorefresh
-
+fastapi
+uvicorn
